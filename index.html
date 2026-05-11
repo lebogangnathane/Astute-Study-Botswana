@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astute Study Botswana — Botswana's Smart Learning Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav class="navbar">
+<a class="nav-logo" href="#" onclick="showPage('home'); return false;">
+    <img src="logo.jpeg" 
+         alt="Edu Smart Botswana Logo"
+         style="width:50px; height:50px; border-radius:50%; object-fit:cover;">    
+    <!-- Replace src with your actual logo file: assets/icons/logo.png -->
+    <span class="nav-logo-text">Astute Study Botswana</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+    <li><a href="#" onclick="showPage('subjects'); return false;">Subjects</a></li>
+    <li><a href="#" onclick="showPage('pricing'); return false;">Plans</a></li>
+    <li class="requires-auth" style="display:none;"><a href="#" onclick="showPage('dashboard'); return false;">Dashboard</a></li>
+    <li class="requires-auth" style="display:none;"><a href="#" onclick="showPage('analysis'); return false;">My Progress</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="guest-only" style="display:flex;gap:0.75rem;">
+      <button class="btn btn-ghost" onclick="showPage('login')">Log In</button>
+      <button class="btn btn-primary" onclick="showPage('register')">Get Started</button>
+    </div>
+    <div class="requires-auth" style="display:none;gap:0.75rem;align-items:center;">
+      <button class="btn btn-ghost btn-sm" onclick="startQuiz('maths')">Quick Quiz</button>
+      <div style="width:36px;height:36px;background:var(--bw-blue-deeper);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;cursor:pointer;" onclick="showPage('dashboard')">K</div>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div id="page-home" class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge fade-up fade-up-1"><span class="dot"></span> Botswana's #1 Student Platform</div>
+        <h1 class="hero-title fade-up fade-up-2">
+          Learn smarter,<br>
+          <span class="accent">Score higher.</span><br>
+          <span class="gold">Succeed.</span>
+        </h1>
+        <p class="hero-desc fade-up fade-up-3">
+          Tailored study materials, past papers, video lessons, and AI-powered quizzes for BGCSE and JCE students across Botswana.
+        </p>
+        <div class="hero-ctas fade-up fade-up-3">
+          <button class="btn btn-primary btn-lg" onclick="showPage('register')">Start for Free</button>
+          <button class="btn btn-secondary btn-lg" onclick="showPage('subjects')">Explore Subjects</button>
+        </div>
+        <div class="hero-stats fade-up fade-up-4">
+          <div class="hero-stat"><strong>4</strong><span>Core Subjects</span></div>
+          <div class="hero-stat"><strong>200+</strong><span>Past Papers</span></div>
+          <div class="hero-stat"><strong>BGCSE &amp; JCE</strong><span>Both Levels</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-up fade-up-3">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-card-title">📚 Your Subjects</span>
+            <span class="student-badge">BGCSE</span>
+          </div>
+          <div class="subject-grid">
+            <div class="subject-card" onclick="startQuiz('maths')">
+              <div class="icon">📐</div>
+              <div class="name">Mathematics</div>
+            </div>
+            <div class="subject-card" onclick="startQuiz('science')">
+              <div class="icon">🔬</div>
+              <div class="name">Science</div>
+            </div>
+            <div class="subject-card" onclick="startQuiz('english')">
+              <div class="icon">📖</div>
+              <div class="name">English</div>
+            </div>
+            <div class="subject-card" onclick="startQuiz('setswana')">
+              <div class="icon">🌍</div>
+              <div class="name">Setswana</div>
+            </div>
+          </div>
+          <div>
+            <div class="progress-item">
+              <span class="label">Maths</span>
+              <div class="progress-bar"><div class="progress-fill" data-width="78%" style="width:0%"></div></div>
+              <span class="progress-pct">78%</span>
+            </div>
+            <div class="progress-item">
+              <span class="label">Science</span>
+              <div class="progress-bar"><div class="progress-fill gold" data-width="65%" style="width:0%"></div></div>
+              <span class="progress-pct">65%</span>
+            </div>
+            <div class="progress-item">
+              <span class="label">English</span>
+              <div class="progress-bar"><div class="progress-fill green" data-width="90%" style="width:0%"></div></div>
+              <span class="progress-pct">90%</span>
+            </div>
+            <div class="progress-item">
+              <span class="label">Setswana</span>
+              <div class="progress-bar"><div class="progress-fill dark" data-width="82%" style="width:0%"></div></div>
+              <span class="progress-pct">82%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-stripe"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="section-tag">Everything You Need</div>
+    <h2 class="section-title">One platform, complete preparation</h2>
+    <p class="section-desc">From video lessons to past papers — everything a BGCSE or JCE student needs to excel, all in one place.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎥</div>
+        <div class="feature-title">Video Lessons</div>
+        <div class="feature-desc">Expert-taught video lessons aligned to the Botswana curriculum. Watch at your own pace, rewind, and replay.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <div class="feature-title">Past Papers + Solutions</div>
+        <div class="feature-desc">Years of past BGCSE and JCE papers with full model answers. Practice exactly what you'll face in the exam.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">Study Notes</div>
+        <div class="feature-desc">Concise, structured notes for every topic. Downloadable and printable so you can study anywhere.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📘</div>
+        <div class="feature-title">Digital Textbooks</div>
+        <div class="feature-desc">Access curriculum-aligned digital textbooks across all four subjects without leaving the platform.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✏️</div>
+        <div class="feature-title">Practice Quizzes</div>
+        <div class="feature-desc">Topic-by-topic quizzes with instant feedback and full explanations to reinforce what you've learned.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Progress Analysis</div>
+        <div class="feature-desc">Track your performance over time. See exactly where you're strong and where to focus your revision.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <div class="section-full">
+    <div class="section-inner">
+      <div class="section-tag">Core Subjects</div>
+      <h2 class="section-title">Start with the essentials</h2>
+      <p class="section-desc">We begin with the four most critical subjects. More coming soon.</p>
+      <div class="subjects-grid">
+        <a class="subject-big-card" href="#" onclick="showPage('subjects'); return false;">
+          <span class="sb-icon">📐</span>
+          <div class="sb-label">Mathematics</div>
+          <div class="sb-title">Maths</div>
+          <div class="sb-stats">
+            <div class="sb-stat"><strong>120+</strong> videos</div>
+            <div class="sb-stat"><strong>45</strong> past papers</div>
+          </div>
+        </a>
+        <a class="subject-big-card" href="#" onclick="showPage('subjects'); return false;" style="border-top:3px solid #3a8c4e;">
+          <span class="sb-icon">🔬</span>
+          <div class="sb-label">Science</div>
+          <div class="sb-title">Science</div>
+          <div class="sb-stats">
+            <div class="sb-stat"><strong>95+</strong> videos</div>
+            <div class="sb-stat"><strong>38</strong> past papers</div>
+          </div>
+        </a>
+        <a class="subject-big-card" href="#" onclick="showPage('subjects'); return false;" style="border-top:3px solid var(--bw-gold);">
+          <span class="sb-icon">📖</span>
+          <div class="sb-label">English Language</div>
+          <div class="sb-title">English</div>
+          <div class="sb-stats">
+            <div class="sb-stat"><strong>80+</strong> videos</div>
+            <div class="sb-stat"><strong>42</strong> past papers</div>
+          </div>
+        </a>
+        <a class="subject-big-card" href="#" onclick="showPage('subjects'); return false;" style="border-top:3px solid var(--bw-blue-deeper);">
+          <span class="sb-icon">🌍</span>
+          <div class="sb-label">National Language</div>
+          <div class="sb-title">Setswana</div>
+          <div class="sb-stats">
+            <div class="sb-stat"><strong>60+</strong> videos</div>
+            <div class="sb-stat"><strong>35</strong> past papers</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="section" style="text-align:center;">
+    <div class="section-tag">Get Started Today</div>
+    <h2 class="section-title">Ready to boost your grades?</h2>
+    <p class="section-desc" style="margin:0 auto 2rem;">Join thousands of Botswana students already using Astute Study Botswana to prepare for BGCSE and JCE.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary btn-lg" onclick="showPage('register')">Create Free Account</button>
+      <button class="btn btn-ghost btn-lg" onclick="showPage('pricing')">View Pricing Plans</button>
+    </div>
+  </section>
+
+  <div class="bw-stripe"></div>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-name">Astute Study Botswana</div>
+          <p class="footer-desc">Empowering Botswana's students with quality, accessible digital education for BGCSE and JCE success.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Subjects</div>
+          <ul>
+            <li><a href="#">Mathematics</a></li>
+            <li><a href="#">Science</a></li>
+            <li><a href="#">English</a></li>
+            <li><a href="#">Setswana</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Resources</div>
+          <ul>
+            <li><a href="#">Past Papers</a></li>
+            <li><a href="#">Video Lessons</a></li>
+            <li><a href="#">Study Notes</a></li>
+            <li><a href="#">Practice Quizzes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Platform</div>
+          <ul>
+            <li><a href="#" onclick="showPage('pricing'); return false;">Pricing</a></li>
+            <li><a href="#" onclick="showPage('register'); return false;">Sign Up</a></li>
+            <li><a href="#" onclick="showPage('login'); return false;">Log In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Astute Study Botswana. Made with 🇧🇼 in Botswana.</span>
+        <span>Pula!</span>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ════════════════════════════════════════
+     PAGE: REGISTER
+════════════════════════════════════════ -->
+<div id="page-register" style="display:none;">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="width:52px;height:52px;background:var(--bw-blue-pale);border:2px solid var(--bw-blue-light);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem;">🎓</div>
+        <h2 class="auth-title">Create your account</h2>
+        <p class="auth-sub">Join Astute Study Botswana and start your journey to exam success</p>
+      </div>
+
+      <form onsubmit="handleRegister(event)">
+
+        <!-- EXAM TYPE SELECTOR -->
+        <div class="form-group">
+          <label class="form-label">I am preparing for:</label>
+          <div class="type-selector">
+            <div class="type-card" data-type="BGCSE" onclick="selectType('BGCSE')">
+              <div class="type-icon">🏫</div>
+              <div class="type-name">BGCSE</div>
+              <div class="type-desc">Form 4 & 5</div>
+            </div>
+            <div class="type-card" data-type="JCE" onclick="selectType('JCE')">
+              <div class="type-icon">📚</div>
+              <div class="type-name">JCE</div>
+              <div class="type-desc">Form 3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Full Name</label>
+          <input class="form-input" id="reg-name" type="text" placeholder="e.g. Kefilwe Mokoena" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input class="form-input" id="reg-email" type="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-grade">Current Form / Grade</label>
+          <select class="form-input" id="reg-grade">
+            <option value="">Select your form</option>
+            <option value="Form 3">Form 3 (JCE)</option>
+            <option value="Form 4">Form 4 (BGCSE Year 1)</option>
+            <option value="Form 5">Form 5 (BGCSE Year 2)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input class="form-input" id="reg-password" type="password" placeholder="Create a strong password" required />
+        </div>
+
+        <button class="btn btn-primary btn-lg" type="submit" style="width:100%;justify-content:center;">
+          Create Account →
+        </button>
+      </form>
+
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:1.5rem;">
+        Already have an account? <a href="#" style="color:var(--bw-blue-deeper);font-weight:600;" onclick="showPage('login');return false;">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: LOGIN
+════════════════════════════════════════ -->
+<div id="page-login" style="display:none;">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="width:52px;height:52px;background:var(--bw-blue-pale);border:2px solid var(--bw-blue-light);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem;">👋</div>
+        <h2 class="auth-title">Welcome back!</h2>
+        <p class="auth-sub">Log in to continue your studies</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input class="form-input" id="login-email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-input" id="login-password" type="password" placeholder="Your password" required />
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit" style="width:100%;justify-content:center;">
+          Log In →
+        </button>
+      </form>
+
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-top:1.5rem;">
+        Don't have an account? <a href="#" style="color:var(--bw-blue-deeper);font-weight:600;" onclick="showPage('register');return false;">Sign up free</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: DASHBOARD
+════════════════════════════════════════ -->
+<div id="page-dashboard" style="display:none;" class="page">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div style="width:32px;height:32px;background:var(--bw-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:900;">E</div>
+        <span class="sidebar-logo-text">Edu<span>BW</span></span>
+      </div>
+      <div class="sidebar-section-label">Main</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" onclick="showPage('dashboard');return false;"><span class="nav-icon">🏠</span> Dashboard</a></li>
+        <li><a href="#" onclick="showPage('subjects');return false;"><span class="nav-icon">📚</span> Subjects</a></li>
+        <li><a href="#" onclick="showPage('papers');return false;"><span class="nav-icon">📄</span> Past Papers</a></li>
+        <li><a href="#" onclick="showPage('analysis');return false;"><span class="nav-icon">📊</span> My Progress</a></li>
+      </ul>
+      <div class="sidebar-section-label">Quick Quiz</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="startQuiz('maths');return false;"><span class="nav-icon">📐</span> Maths Quiz</a></li>
+        <li><a href="#" onclick="startQuiz('science');return false;"><span class="nav-icon">🔬</span> Science Quiz</a></li>
+        <li><a href="#" onclick="startQuiz('english');return false;"><span class="nav-icon">📖</span> English Quiz</a></li>
+        <li><a href="#" onclick="startQuiz('setswana');return false;"><span class="nav-icon">🌍</span> Setswana Quiz</a></li>
+      </ul>
+      <div class="sidebar-section-label">Account</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showPage('pricing');return false;"><span class="nav-icon">⭐</span> Upgrade Plan</a></li>
+        <li><a href="#" onclick="localStorage.removeItem('edubw_user');currentUser=null;showPage('home');updateNav();showToast('Logged out!');return false;"><span class="nav-icon">🚪</span> Log Out</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="dash-header" style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="dash-greeting">Good day,</div>
+          <div class="dash-name">
+            <span id="dash-student-name">Student</span>
+            <span class="student-badge" id="dash-student-badge">BGCSE</span>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="showPage('pricing')">⭐ Upgrade Plan</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">📚 Topics Studied</div>
+          <div class="stat-value">24</div>
+          <div class="stat-change">↑ 4 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">✏️ Quizzes Taken</div>
+          <div class="stat-value">12</div>
+          <div class="stat-change">↑ 3 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📄 Papers Done</div>
+          <div class="stat-value">8</div>
+          <div class="stat-change">↑ 2 this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📈 Avg. Score</div>
+          <div class="stat-value">78%</div>
+          <div class="stat-change">↑ 5% this month</div>
+        </div>
+      </div>
+
+      <div class="content-row">
+        <!-- Continue Studying -->
+        <div class="card">
+          <div class="card-title">
+            📚 Continue Studying
+            <button class="btn btn-ghost btn-sm" onclick="showPage('subjects')">View all</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius-md);cursor:pointer;" onclick="showPage('subjects')">
+              <span style="font-size:2rem;">📐</span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:0.9rem;">Mathematics — Quadratic Equations</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Chapter 7 · 60% complete</div>
+                <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill" style="width:60%;"></div></div>
+              </div>
+              <span style="color:var(--text-muted);">→</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius-md);cursor:pointer;" onclick="showPage('subjects')">
+              <span style="font-size:2rem;">🔬</span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:0.9rem;">Science — Human Biology</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Chapter 4 · 35% complete</div>
+                <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill gold" style="width:35%;"></div></div>
+              </div>
+              <span style="color:var(--text-muted);">→</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;padding:1rem;border:1px solid var(--border);border-radius:var(--radius-md);cursor:pointer;" onclick="showPage('subjects')">
+              <span style="font-size:2rem;">📖</span>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:0.9rem;">English — Essay Writing</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Chapter 9 · 85% complete</div>
+                <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill green" style="width:85%;"></div></div>
+              </div>
+              <span style="color:var(--text-muted);">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="card" style="text-align:center;cursor:pointer;transition:all 0.2s;" onmouseenter="this.style.boxShadow='var(--shadow-md)'" onmouseleave="this.style.boxShadow=''" onclick="startQuiz('maths')">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">✏️</div>
+            <div style="font-weight:600;margin-bottom:4px;">Take a Quiz</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Test your knowledge right now</div>
+          </div>
+          <div class="card" style="text-align:center;cursor:pointer;" onclick="showPage('papers')">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📄</div>
+            <div style="font-weight:600;margin-bottom:4px;">Past Papers</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Practice with real exam papers</div>
+          </div>
+          <div class="card" style="text-align:center;cursor:pointer;" onclick="showPage('analysis')">
+            <div style="font-size:2rem;margin-bottom:0.5rem;">📊</div>
+            <div style="font-weight:600;margin-bottom:4px;">My Progress</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">View your performance charts</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: SUBJECTS
+════════════════════════════════════════ -->
+<div id="page-subjects" style="display:none;" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div style="width:32px;height:32px;background:var(--bw-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:900;">E</div>
+        <span class="sidebar-logo-text">Edu<span>BW</span></span>
+      </div>
+      <div class="sidebar-section-label">Navigation</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showPage('dashboard');return false;"><span class="nav-icon">🏠</span> Dashboard</a></li>
+        <li><a href="#" class="active"><span class="nav-icon">📚</span> Subjects</a></li>
+        <li><a href="#" onclick="showPage('papers');return false;"><span class="nav-icon">📄</span> Past Papers</a></li>
+        <li><a href="#" onclick="showPage('analysis');return false;"><span class="nav-icon">📊</span> Progress</a></li>
+      </ul>
+      <div class="sidebar-section-label">Subjects</div>
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showSubject('maths')"><span class="nav-icon">📐</span> Mathematics</a></li>
+        <li><a href="#" onclick="showSubject('science')"><span class="nav-icon">🔬</span> Science</a></li>
+        <li><a href="#" onclick="showSubject('english')"><span class="nav-icon">📖</span> English</a></li>
+        <li><a href="#" onclick="showSubject('setswana')"><span class="nav-icon">🌍</span> Setswana</a></li>
+      </ul>
+    </aside>
+    <main class="dashboard-main">
+      <div style="margin-bottom:2rem;">
+        <h1 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:0.25rem;">Subjects</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Select a subject to access videos, notes, textbooks and quizzes</p>
+      </div>
+
+      <!-- Maths -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-title" style="font-size:1.1rem;">
+          <span>📐 Mathematics</span>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz('maths')">Take Quiz</button>
+        </div>
+        <div class="content-tabs" data-subject="maths">
+          <button class="tab-btn active" data-tab="videos" onclick="switchTab('maths','videos')">🎥 Videos</button>
+          <button class="tab-btn" data-tab="notes" onclick="switchTab('maths','notes')">📝 Notes</button>
+          <button class="tab-btn" data-tab="textbook" onclick="switchTab('maths','textbook')">📘 Textbook</button>
+        </div>
+        <div data-subject="maths">
+          <div class="tab-panel content-grid" data-tab="videos" style="display:grid;">
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Introduction to Algebra</div><div class="content-meta">25 min · Topic 1</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Quadratic Equations</div><div class="content-meta">32 min · Topic 7</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Circle Theorems</div><div class="content-meta">28 min · Topic 12</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Probability</div><div class="content-meta">20 min · Topic 15</div></div></div>
+          </div>
+          <div class="tab-panel content-grid" data-tab="notes" style="display:none;">
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Algebra Notes</div><div class="content-meta">PDF · 8 pages</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Geometry Summary</div><div class="content-meta">PDF · 12 pages</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Statistics Notes</div><div class="content-meta">PDF · 6 pages</div></div></div>
+          </div>
+          <div class="tab-panel" data-tab="textbook" style="display:none;">
+            <div class="content-item" style="display:flex;padding:1rem;gap:1rem;align-items:center;max-width:400px;">
+              <div style="font-size:3rem;">📘</div>
+              <div><div style="font-weight:600;">BGCSE Mathematics Textbook</div><div style="font-size:0.8rem;color:var(--text-muted);">Complete curriculum · Digital edition</div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="showToast('📘 Opening textbook...')">Open Textbook</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Science -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-title" style="font-size:1.1rem;">
+          <span>🔬 Science</span>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz('science')">Take Quiz</button>
+        </div>
+        <div class="content-tabs" data-subject="science">
+          <button class="tab-btn active" data-tab="videos" onclick="switchTab('science','videos')">🎥 Videos</button>
+          <button class="tab-btn" data-tab="notes" onclick="switchTab('science','notes')">📝 Notes</button>
+          <button class="tab-btn" data-tab="textbook" onclick="switchTab('science','textbook')">📘 Textbook</button>
+        </div>
+        <div data-subject="science">
+          <div class="tab-panel content-grid" data-tab="videos" style="display:grid;">
+            <div class="content-item"><div class="content-thumb" style="background:#EAFAF0;">🎥</div><div class="content-info"><div class="content-title">Cell Biology</div><div class="content-meta">30 min · Biology</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EAFAF0;">🎥</div><div class="content-info"><div class="content-title">Forces & Motion</div><div class="content-meta">35 min · Physics</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EAFAF0;">🎥</div><div class="content-info"><div class="content-title">Chemical Bonds</div><div class="content-meta">22 min · Chemistry</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EAFAF0;">🎥</div><div class="content-info"><div class="content-title">Photosynthesis</div><div class="content-meta">18 min · Biology</div></div></div>
+          </div>
+          <div class="tab-panel content-grid" data-tab="notes" style="display:none;">
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Biology Notes</div><div class="content-meta">PDF · 14 pages</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Physics Summary</div><div class="content-meta">PDF · 10 pages</div></div></div>
+          </div>
+          <div class="tab-panel" data-tab="textbook" style="display:none;">
+            <div class="content-item" style="display:flex;padding:1rem;gap:1rem;align-items:center;max-width:400px;">
+              <div style="font-size:3rem;">📗</div>
+              <div><div style="font-weight:600;">BGCSE Science Textbook</div><div style="font-size:0.8rem;color:var(--text-muted);">Physics, Chemistry & Biology</div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="showToast('📗 Opening textbook...')">Open Textbook</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- English -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-title" style="font-size:1.1rem;">
+          <span>📖 English Language</span>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz('english')">Take Quiz</button>
+        </div>
+        <div class="content-tabs" data-subject="english">
+          <button class="tab-btn active" data-tab="videos" onclick="switchTab('english','videos')">🎥 Videos</button>
+          <button class="tab-btn" data-tab="notes" onclick="switchTab('english','notes')">📝 Notes</button>
+          <button class="tab-btn" data-tab="textbook" onclick="switchTab('english','textbook')">📘 Textbook</button>
+        </div>
+        <div data-subject="english">
+          <div class="tab-panel content-grid" data-tab="videos" style="display:grid;">
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">🎥</div><div class="content-info"><div class="content-title">Essay Writing Skills</div><div class="content-meta">40 min · Writing</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">🎥</div><div class="content-info"><div class="content-title">Reading Comprehension</div><div class="content-meta">25 min · Reading</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">🎥</div><div class="content-info"><div class="content-title">Grammar & Punctuation</div><div class="content-meta">30 min · Grammar</div></div></div>
+          </div>
+          <div class="tab-panel content-grid" data-tab="notes" style="display:none;">
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Grammar Rules</div><div class="content-meta">PDF · 9 pages</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Essay Templates</div><div class="content-meta">PDF · 5 pages</div></div></div>
+          </div>
+          <div class="tab-panel" data-tab="textbook" style="display:none;">
+            <div class="content-item" style="display:flex;padding:1rem;gap:1rem;align-items:center;max-width:400px;">
+              <div style="font-size:3rem;">📙</div>
+              <div><div style="font-weight:600;">BGCSE English Language</div><div style="font-size:0.8rem;color:var(--text-muted);">Full textbook with exercises</div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="showToast('📙 Opening textbook...')">Open Textbook</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Setswana -->
+      <div class="card">
+        <div class="card-title" style="font-size:1.1rem;">
+          <span>🌍 Setswana</span>
+          <button class="btn btn-primary btn-sm" onclick="startQuiz('setswana')">Tsaya Tlhatlhobo</button>
+        </div>
+        <div class="content-tabs" data-subject="setswana">
+          <button class="tab-btn active" data-tab="videos" onclick="switchTab('setswana','videos')">🎥 Diathisi</button>
+          <button class="tab-btn" data-tab="notes" onclick="switchTab('setswana','notes')">📝 Dingodiso</button>
+          <button class="tab-btn" data-tab="textbook" onclick="switchTab('setswana','textbook')">📘 Buka</button>
+        </div>
+        <div data-subject="setswana">
+          <div class="tab-panel content-grid" data-tab="videos" style="display:grid;">
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Puo le Bokwalo</div><div class="content-meta">25 min · Setswana</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Diane le Maele</div><div class="content-meta">20 min · Setswana</div></div></div>
+            <div class="content-item"><div class="content-thumb" style="background:#EEF6FC;">🎥</div><div class="content-info"><div class="content-title">Tsa Setso</div><div class="content-meta">30 min · Setswana</div></div></div>
+          </div>
+          <div class="tab-panel content-grid" data-tab="notes" style="display:none;">
+            <div class="content-item"><div class="content-thumb" style="background:#FFF9E8;">📝</div><div class="content-info"><div class="content-title">Thulaganyo ya Puo</div><div class="content-meta">PDF · 8 lepotswa</div></div></div>
+          </div>
+          <div class="tab-panel" data-tab="textbook" style="display:none;">
+            <div class="content-item" style="display:flex;padding:1rem;gap:1rem;align-items:center;max-width:400px;">
+              <div style="font-size:3rem;">📕</div>
+              <div><div style="font-weight:600;">Buka ya Setswana BGCSE</div><div style="font-size:0.8rem;color:var(--text-muted);">Thulaganyo e e feletseng</div><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="showToast('📕 E bula buka...')">Bula Buka</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: PAST PAPERS
+════════════════════════════════════════ -->
+<div id="page-papers" style="display:none;" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div style="width:32px;height:32px;background:var(--bw-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:900;">E</div>
+        <span class="sidebar-logo-text">Edu<span>BW</span></span>
+      </div>
+      <ul class="sidebar-nav" style="margin-top:1rem;">
+        <li><a href="#" onclick="showPage('dashboard');return false;"><span class="nav-icon">🏠</span> Dashboard</a></li>
+        <li><a href="#" onclick="showPage('subjects');return false;"><span class="nav-icon">📚</span> Subjects</a></li>
+        <li><a href="#" class="active"><span class="nav-icon">📄</span> Past Papers</a></li>
+        <li><a href="#" onclick="showPage('analysis');return false;"><span class="nav-icon">📊</span> Progress</a></li>
+      </ul>
+    </aside>
+    <main class="dashboard-main">
+      <div style="margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h1 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:0.25rem;">Past Papers</h1>
+          <p style="color:var(--text-muted);font-size:0.9rem;">BGCSE and JCE papers with model answers</p>
+        </div>
+        <select class="form-input" style="width:auto;" onchange="filterPapers(this.value)">
+          <option value="all">All Subjects</option>
+          <option value="maths">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="english">English</option>
+          <option value="setswana">Setswana</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📐 Mathematics</div>
+        <div class="papers-list">
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">BGCSE Mathematics Paper 1 — 2023</div><div class="paper-meta">BGCSE · 2023 · 2 hours 30 min</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm" onclick="showToast('📄 Opening paper...')">View</button><button class="btn btn-primary btn-sm" onclick="showToast('✅ Solutions unlocked!')">Solutions</button></div></div>
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">BGCSE Mathematics Paper 2 — 2023</div><div class="paper-meta">BGCSE · 2023 · 2 hours 30 min</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm" onclick="showToast('📄 Opening paper...')">View</button><button class="btn btn-primary btn-sm" onclick="showToast('✅ Solutions unlocked!')">Solutions</button></div></div>
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">BGCSE Mathematics Paper 1 — 2022</div><div class="paper-meta">BGCSE · 2022 · 2 hours 30 min</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm">View</button><button class="btn btn-ghost btn-sm" style="color:var(--bw-gold);border-color:var(--bw-gold);" onclick="showPage('pricing')">⭐ Solutions</button></div></div>
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">JCE Mathematics — 2023</div><div class="paper-meta">JCE · 2023 · 2 hours</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm" onclick="showToast('📄 Opening paper...')">View</button><button class="btn btn-primary btn-sm" onclick="showToast('✅ Solutions unlocked!')">Solutions</button></div></div>
+        </div>
+      </div>
+      <br/>
+      <div class="card">
+        <div class="card-title">🔬 Science</div>
+        <div class="papers-list">
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">BGCSE Science Paper 1 — 2023</div><div class="paper-meta">BGCSE · 2023 · 2 hours</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm" onclick="showToast('📄 Opening...')">View</button><button class="btn btn-primary btn-sm" onclick="showToast('✅ Solutions!')">Solutions</button></div></div>
+          <div class="paper-row"><div class="paper-icon">📄</div><div class="paper-info"><div class="paper-title">JCE Science — 2023</div><div class="paper-meta">JCE · 2023 · 1 hour 45 min</div></div><div class="paper-actions"><button class="btn btn-ghost btn-sm" onclick="showToast('📄 Opening...')">View</button><button class="btn btn-primary btn-sm" onclick="showToast('✅ Solutions!')">Solutions</button></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: QUIZ
+════════════════════════════════════════ -->
+<div id="page-quiz" style="display:none;" class="page">
+  <div style="padding:2rem;max-width:800px;margin:0 auto;">
+    <div style="margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;">
+      <button class="btn btn-ghost btn-sm" onclick="showPage('dashboard')">← Back</button>
+      <span style="font-size:0.85rem;color:var(--text-muted);">EduBW Quiz</span>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+          <div class="quiz-subject" id="quiz-subject-label">Mathematics</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);" id="quiz-q-num">Question 1 of 5</div>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- Questions section -->
+      <div id="quiz-questions">
+        <p class="quiz-question" id="quiz-question">Loading...</p>
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div id="quiz-explanation" style="display:none;background:var(--bw-blue-pale);border:1px solid var(--bw-blue-light);border-radius:var(--radius-md);padding:1rem;font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.5rem;line-height:1.6;"></div>
+
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Results section -->
+      <div id="quiz-results" style="display:none;text-align:center;padding:1rem 0;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🎉</div>
+        <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:0.5rem;" id="quiz-result-grade">Well done!</h2>
+        <div style="font-size:3.5rem;font-weight:700;color:var(--bw-blue-deeper);font-family:var(--font-display);" id="quiz-result-score">0/5</div>
+        <div style="font-size:1.2rem;color:var(--text-muted);margin-bottom:2rem;" id="quiz-result-pct">0%</div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startQuiz(quizSubject)">Try Again</button>
+          <button class="btn btn-ghost" onclick="showPage('analysis')">View Progress</button>
+          <button class="btn btn-ghost" onclick="showPage('dashboard')">Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: ANALYSIS / PROGRESS
+════════════════════════════════════════ -->
+<div id="page-analysis" style="display:none;" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div style="width:32px;height:32px;background:var(--bw-blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:900;">E</div>
+        <span class="sidebar-logo-text">Edu<span>BW</span></span>
+      </div>
+      <ul class="sidebar-nav" style="margin-top:1rem;">
+        <li><a href="#" onclick="showPage('dashboard');return false;"><span class="nav-icon">🏠</span> Dashboard</a></li>
+        <li><a href="#" onclick="showPage('subjects');return false;"><span class="nav-icon">📚</span> Subjects</a></li>
+        <li><a href="#" onclick="showPage('papers');return false;"><span class="nav-icon">📄</span> Past Papers</a></li>
+        <li><a href="#" class="active"><span class="nav-icon">📊</span> My Progress</a></li>
+      </ul>
+    </aside>
+    <main class="dashboard-main">
+      <h1 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:0.25rem;">My Progress</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:2rem;">Track how you're improving across all subjects</p>
+
+      <!-- Overview cards -->
+      <div class="stats-row" style="margin-bottom:2rem;">
+        <div class="stat-card">
+          <div class="stat-label">📐 Maths Avg.</div>
+          <div class="stat-value" id="analysis-maths">76%</div>
+          <div class="stat-change">↑ Improving</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🔬 Science Avg.</div>
+          <div class="stat-value" id="analysis-science">74%</div>
+          <div class="stat-change">↑ Improving</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">📖 English Avg.</div>
+          <div class="stat-value" id="analysis-english">89%</div>
+          <div class="stat-change">🏆 Excellent</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">🌍 Setswana Avg.</div>
+          <div class="stat-value" id="analysis-setswana">82%</div>
+          <div class="stat-change">👍 Good</div>
+        </div>
+      </div>
+
+      <!-- Subject progress bars -->
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-title">Overall Performance by Subject</div>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.875rem;font-weight:600;">
+              <span>📐 Mathematics</span><span id="bar-pct-maths" style="color:var(--bw-blue-deeper);"></span>
+            </div>
+            <div class="progress-bar" style="height:12px;"><div class="progress-fill" id="bar-maths" style="width:0%;height:100%;border-radius:100px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.875rem;font-weight:600;">
+              <span>🔬 Science</span><span id="bar-pct-science" style="color:#3a8c4e;"></span>
+            </div>
+            <div class="progress-bar" style="height:12px;"><div class="progress-fill green" id="bar-science" style="width:0%;height:100%;border-radius:100px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.875rem;font-weight:600;">
+              <span>📖 English</span><span id="bar-pct-english" style="color:var(--bw-gold);"></span>
+            </div>
+            <div class="progress-bar" style="height:12px;"><div class="progress-fill gold" id="bar-english" style="width:0%;height:100%;border-radius:100px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.875rem;font-weight:600;">
+              <span>🌍 Setswana</span><span id="bar-pct-setswana" style="color:var(--bw-blue-deeper);"></span>
+            </div>
+            <div class="progress-bar" style="height:12px;"><div class="progress-fill dark" id="bar-setswana" style="width:0%;height:100%;border-radius:100px;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="card">
+        <div class="card-title">🎯 Study Recommendations</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="padding:1rem;border-radius:var(--radius-md);background:var(--bw-blue-pale);border:1px solid var(--bw-blue-light);">
+            <div style="font-weight:600;font-size:0.9rem;color:var(--bw-blue-deeper);margin-bottom:4px;">📐 Focus on Algebra this week</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);">Your Algebra scores are below your average. We recommend watching the Quadratic Equations video and practicing 2 past paper questions.</div>
+          </div>
+          <div style="padding:1rem;border-radius:var(--radius-md);background:#EAF9F0;border:1px solid #b0e0c8;">
+            <div style="font-weight:600;font-size:0.9rem;color:#1a7a45;margin-bottom:4px;">✅ Keep up the great English work!</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);">You're consistently scoring above 85% in English. Try tackling some advanced comprehension exercises from 2022–2023 papers.</div>
+          </div>
+          <div style="padding:1rem;border-radius:var(--radius-md);background:#FFF9E8;border:1px solid var(--bw-gold-light);">
+            <div style="font-weight:600;font-size:0.9rem;color:#8a6000;margin-bottom:4px;">🔬 Science: Chemistry needs attention</div>
+            <div style="font-size:0.85rem;color:var(--text-secondary);">Your Chemistry topic scores are lower than Biology and Physics. Review the Chemical Bonds video and complete the notes.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startQuiz('maths')">Take Maths Quiz</button>
+          <button class="btn btn-ghost" onclick="startQuiz('science')">Take Science Quiz</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE: PRICING
+════════════════════════════════════════ -->
+<div id="page-pricing" style="display:none;" class="page">
+  <section style="padding:5rem 2rem;max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <div class="section-tag">Affordable Plans</div>
+      <h1 class="section-title">Choose your learning plan</h1>
+      <p class="section-desc" style="margin:0 auto;">All plans are designed to be accessible to every Botswana student. Start free, upgrade when you're ready.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Starter -->
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price"><sup>P</sup>0</div>
+        <div class="pricing-period">per month · Free forever</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Access to 1 subject</li>
+          <li><span class="check">✓</span> 10 videos per month</li>
+          <li><span class="check">✓</span> Basic notes (PDF)</li>
+          <li><span class="check">✓</span> 5 quiz attempts per month</li>
+          <li><span class="check">✓</span> 2 past papers (no solutions)</li>
+          <li><span class="cross">✗</span> No solutions access</li>
+          <li><span class="cross">✗</span> No progress analysis</li>
+          <li><span class="cross">✗</span> No textbook access</li>
+        </ul>
+        <button class="btn btn-secondary btn-lg" style="width:100%;justify-content:center;" onclick="selectPlan('Starter')">
+          Get Started Free
+        </button>
+      </div>
+
+      <!-- Standard -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⭐ Most Popular</div>
+        <div class="pricing-name">Standard</div>
+        <div class="pricing-price"><sup>P</sup>149</div>
+        <div class="pricing-period">per month · All 4 subjects</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> All 4 core subjects</li>
+          <li><span class="check">✓</span> Unlimited video lessons</li>
+          <li><span class="check">✓</span> All notes & study guides</li>
+          <li><span class="check">✓</span> Unlimited quiz attempts</li>
+          <li><span class="check">✓</span> All past papers with solutions</li>
+          <li><span class="check">✓</span> Digital textbooks</li>
+          <li><span class="check">✓</span> Progress analysis & tracking</li>
+          <li><span class="cross">✗</span> No 1-on-1 tutoring</li>
+        </ul>
+        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" onclick="selectPlan('Standard')">
+          Choose Standard
+        </button>
+      </div>
+
+      <!-- Premium -->
+      <div class="pricing-card">
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-price"><sup>P</sup>299</div>
+        <div class="pricing-period">per month · Everything included</div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Everything in Standard</li>
+          <li><span class="check">✓</span> Early access to new content</li>
+          <li><span class="check">✓</span> Downloadable resources offline</li>
+          <li><span class="check">✓</span> Monthly progress report PDF</li>
+          <li><span class="check">✓</span> Priority support</li>
+          <li><span class="check">✓</span> Mock exam simulations</li>
+          <li><span class="check">✓</span> Parent/Guardian dashboard view</li>
+          <li><span class="check">✓</span> Study schedule planner</li>
+        </ul>
+        <button class="btn btn-gold btn-lg" style="width:100%;justify-content:center;" onclick="selectPlan('Premium')">
+          Choose Premium
+        </button>
+      </div>
+    </div>
+
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:2rem;">
+      All prices in Botswana Pula (BWP). Cancel anytime. Students on bursaries may qualify for subsidised access — <a href="#" style="color:var(--bw-blue-deeper);">contact us</a>.
+    </p>
+
+    <!-- FAQ -->
+    <div style="margin-top:4rem;">
+      <h2 style="font-family:var(--font-display);font-size:1.6rem;text-align:center;margin-bottom:2rem;">Common Questions</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:0.5rem;">Can I switch between BGCSE and JCE?</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);">Yes! You can update your exam type in your profile settings at any time. The content will adjust to match your level.</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:0.5rem;">Is the content aligned to Botswana curriculum?</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);">Absolutely. All content is aligned to the Botswana Examinations Council (BEC) curriculum for BGCSE and JCE.</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:0.5rem;">Can I share my account with a sibling?</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);">Each student needs their own account to get personalised progress tracking. We have family bundles coming soon.</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:600;margin-bottom:0.5rem;">Is there a way to pay monthly via mobile money?</div>
+          <div style="font-size:0.875rem;color:var(--text-secondary);">Yes — we accept Orange Money, MyZaka, and Smega. Payment options will be available at checkout.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="main.js"></script>
+<script>
+// Extra: render analysis progress bars on page
+function renderAnalysis() {
+  const subjects = ['maths', 'science', 'english', 'setswana'];
+  const avgs = { maths: 76, science: 74, english: 89, setswana: 82 };
+  subjects.forEach(s => {
+    const el = document.getElementById('analysis-' + s);
+    const barEl = document.getElementById('bar-' + s);
+    const pctEl = document.getElementById('bar-pct-' + s);
+    if (el) el.textContent = avgs[s] + '%';
+    if (barEl) setTimeout(() => { barEl.style.width = avgs[s] + '%'; }, 400);
+    if (pctEl) pctEl.textContent = avgs[s] + '%';
+  });
+}
+
+// Subject page helper
+function showSubject(s) {
+  showPage('subjects');
+  // scroll to subject card
+  setTimeout(() => {
+    const cards = document.querySelectorAll('#page-subjects .card');
+    const map = { maths: 0, science: 1, english: 2, setswana: 3 };
+    if (cards[map[s]]) cards[map[s]].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+window.showSubject = showSubject;
+
+// Animate analysis bars when page shown
+const origShowPage = window.showPage;
+window.showPage = function(name) {
+  origShowPage(name);
+  if (name === 'analysis') setTimeout(renderAnalysis, 300);
+};
+</script>
+</body>
+</html>
